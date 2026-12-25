@@ -21,7 +21,7 @@ export default async function GaleriaPage() {
     <div>
       <h1 className="font-display text-[2.2rem] leading-tight">Galeria</h1>
       <p className="mt-1 text-pedra">As fotos e vídeos que os convidados enviaram. Só vocês podem descarregar.</p>
-      <MemoriesQr coupleNames={`${wedding.partner_one_name} & ${wedding.partner_two_name}`} />
+      <MemoriesQr />
       <GalleryManager items={items} />
     </div>
   );
