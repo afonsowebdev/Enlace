@@ -59,7 +59,7 @@ export function GalleryManager({ items }: { items: GalleryItem[] }) {
   }
 
   if (items.length === 0) {
-    return <p className="mt-8 text-pedra">Ainda não há memórias. Os convidados podem enviá-las no convite, depois de responderem.</p>;
+    return <p className="mt-8 text-pedra">Ainda não há memórias. Os convidados enviam-nas no convite ou lendo o QR acima.</p>;
   }
 
   return (

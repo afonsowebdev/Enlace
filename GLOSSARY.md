@@ -95,3 +95,7 @@ _Avoid_: Upload, ficheiro, media, conteúdo
 **Galeria**:
 O conjunto de todas as memórias de um casamento, que todos os convidados veem e só os noivos descarregam.
 _Avoid_: Álbum, arquivo
+
+**QR das memórias**:
+O código que os noivos imprimem para o dia do casamento e que abre a página de envio de memórias; quem o lê só escreve o nome.
+_Avoid_: QR da galeria, código de upload

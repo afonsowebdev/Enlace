@@ -73,7 +73,7 @@ Ao voltar ao site no mesmo telemóvel, o convidado é reconhecido e vê a sua re
 |---|---|---|
 | `/` | Todos | Convite do casamento `NEXT_PUBLIC_WEDDING_SLUG` |
 | `/presentes` | Convidados | Lista de presentes e reservas |
-| `/memorias` | Convidados | Enviar fotos e vídeos; ver as suas |
+| `/memorias` | Convidados | Aberta pelo QR das memórias (ADR 0006): só o nome, depois enviar fotos e vídeos e ver a galeria |
 | `/entrar` | Noivos | Login |
 | `/painel`, `/painel/casamento`, `/painel/presentes`, `/painel/convidados`, `/painel/galeria` | Noivos | Gestão |
 

@@ -92,5 +92,34 @@ export function useGuest(weddingId: number) {
     [supabase, guest, weddingId],
   );
 
-  return { supabase, guest, loading, respond };
+  /**
+   * Regista o convidado só com o nome, sem responder ao convite: é o que
+   * acontece ao entrar pelo QR das memórias. Se já estiver registado, não faz nada.
+   */
+  const join = useCallback(
+    async (name: string): Promise<string | null> => {
+      if (guest) return null;
+      let {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (!session) {
+        const { data, error } = await supabase.auth.signInAnonymously();
+        if (error) return friendlyError(error);
+        session = data.session;
+      }
+      if (!session) return friendlyError(null);
+
+      const { data, error } = await supabase
+        .from("guests")
+        .insert({ full_name: name, wedding_id: weddingId, user_id: session.user.id })
+        .select(GUEST_COLUMNS)
+        .single<Guest>();
+      if (error) return friendlyError(error);
+      setGuest(data);
+      return null;
+    },
+    [supabase, guest, weddingId],
+  );
+
+  return { supabase, guest, loading, respond, join };
 }

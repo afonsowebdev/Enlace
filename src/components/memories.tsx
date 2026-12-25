@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { buttonLink, buttonPrimary } from "./ui";
+import { buttonPrimary, field } from "./ui";
 
 type Memory = { id: number; url: string; kind: "photo" | "video" };
 
@@ -12,6 +12,8 @@ type MemoriesProps = {
   supabase: SupabaseClient;
   weddingId: number;
   guestId: number | null;
+  /** Regista o convidado só com o nome (ver useGuest.join). */
+  onJoin: (name: string) => Promise<string | null>;
 };
 
 /**
@@ -19,7 +21,7 @@ type MemoriesProps = {
  * "memories" e todos os convidados veem a galeria (URLs assinados, 1 hora).
  * O download fica só para os noivos, no painel.
  */
-export function Memories({ supabase, weddingId, guestId }: MemoriesProps) {
+export function Memories({ supabase, weddingId, guestId, onJoin }: MemoriesProps) {
   const [memories, setMemories] = useState<Memory[]>([]);
   const [uploading, setUploading] = useState<{ done: number; total: number } | null>(null);
   const [problems, setProblems] = useState<string[]>([]);
@@ -48,13 +50,7 @@ export function Memories({ supabase, weddingId, guestId }: MemoriesProps) {
     if (guestId !== null) load();
   }, [guestId, load]);
 
-  if (guestId === null) {
-    return (
-      <p className="mx-auto max-w-xl rounded-xl bg-linho px-5 py-3 text-center text-sm">
-        Para enviar e ver as memórias do casamento, <a href="#resposta" className={buttonLink}>responde primeiro ao convite</a>.
-      </p>
-    );
-  }
+  if (guestId === null) return <JoinForm onJoin={onJoin} />;
 
   async function upload(files: FileList | null) {
     if (!files || guestId === null) return;
@@ -147,5 +143,47 @@ export function Memories({ supabase, weddingId, guestId }: MemoriesProps) {
         </ul>
       )}
     </div>
+  );
+}
+
+/** Antes da primeira memória, basta o nome: não é preciso responder ao convite. */
+function JoinForm({ onJoin }: { onJoin: MemoriesProps["onJoin"] }) {
+  const [name, setName] = useState("");
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    const clean = name.trim();
+    if (clean.length < 2) return setError("Escreve o teu nome.");
+    setSending(true);
+    setError(await onJoin(clean));
+    setSending(false);
+  }
+
+  return (
+    <form onSubmit={submit} className="mx-auto max-w-sm text-center" noValidate>
+      <label htmlFor="memorias-nome" className="block font-medium">
+        Como te chamas?
+      </label>
+      <p className="mt-1 text-sm text-pedra">Para os noivos saberem quem enviou cada memória.</p>
+      <input
+        id="memorias-nome"
+        className={`${field} mt-4`}
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        autoComplete="name"
+        maxLength={100}
+        placeholder="O teu nome"
+      />
+      {error && (
+        <p role="alert" className="mt-2 text-sm text-vinho">
+          {error}
+        </p>
+      )}
+      <button type="submit" className={`${buttonPrimary} mt-4 w-full`} disabled={sending}>
+        {sending ? "A entrar…" : "Continuar"}
+      </button>
+    </form>
   );
 }

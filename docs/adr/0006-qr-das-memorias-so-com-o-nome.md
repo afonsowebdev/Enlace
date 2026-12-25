@@ -1,0 +1,3 @@
+# QR das memórias: entra-se só com o nome
+
+No dia do casamento, os noivos põem nas mesas um QR que abre `/memorias`. Quem o lê escreve só o nome e envia fotos e vídeos: não volta a responder ao convite. Muitos convidados responderam noutro telemóvel ou nunca o fizeram, e repetir a resposta na festa fazia-os desistir. O QR leva só o endereço da página, sem código secreto: o RLS de `guests` já deixa qualquer sessão anónima registar-se com o nome (ADR 0003), por isso um código no QR não acrescentava proteção real. Consequências aceites: um convidado que respondeu noutro telemóvel aparece duas vezes, a segunda como "pendente", e quem entra pelo QR fica registado, por isso passa também a ver os dados de pagamento e a lista de presentes como qualquer convidado.

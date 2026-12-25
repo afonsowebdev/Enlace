@@ -236,6 +236,15 @@ describe("memórias", () => {
     expect(byHost.affectedRows).toBe(1);
   });
 
+  it("quem entra pelo QR só com o nome envia e vê memórias sem responder ao convite", async () => {
+    const ana = await registerGuest(ANA, "Ana Silva");
+    const estado = await db.query<{ rsvp_status: string }>(`select rsvp_status from guests where id = $1`, [ana]);
+    expect(estado.rows[0].rsvp_status).toBe("pending");
+    await addMemory(ANA, ana, `${weddingId}/${ana}/festa.mp4`);
+    const visto = await asUser(db, ANA, (tx) => tx.query(`select 1 from memories`));
+    expect(visto.rows).toHaveLength(1);
+  });
+
   it("o convidado não envia ficheiros para a pasta de outro convidado", async () => {
     const ana = await registerGuest(ANA, "Ana Silva");
     const rui = await registerGuest(RUI, "Rui Costa");

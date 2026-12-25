@@ -24,7 +24,7 @@ type InvitationProps = {
 
 /** O percurso do convidado: história, onde, responder, oferecer, partilhar. */
 export function Invitation({ weddingId, coupleNames, timeZone, rsvpDeadline, maxChildAge, places, story, gifts }: InvitationProps) {
-  const { supabase, guest, loading, respond } = useGuest(weddingId);
+  const { supabase, guest, loading, respond, join } = useGuest(weddingId);
 
   return (
     <>
@@ -71,7 +71,7 @@ export function Invitation({ weddingId, coupleNames, timeZone, rsvpDeadline, max
       </Section>
 
       <Section id="memorias" title="Memórias" intro="No dia e depois, partilha aqui as fotos e vídeos que tirares.">
-        <Memories supabase={supabase} weddingId={weddingId} guestId={guest?.id ?? null} />
+        <Memories supabase={supabase} weddingId={weddingId} guestId={guest?.id ?? null} onJoin={join} />
       </Section>
     </>
   );
